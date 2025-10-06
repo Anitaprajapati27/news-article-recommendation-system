@@ -4,7 +4,3 @@ mlxtend
 matplotlib
 seaborn
 tqdm
-scikit-learn
-wordcloud
-nltk
-networkx

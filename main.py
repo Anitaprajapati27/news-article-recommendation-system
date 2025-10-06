@@ -1,31 +1,24 @@
+from gui_main import FIMNewsRecommender
 import tkinter as tk
-from gui import NewsRecommendationGUI
 import warnings
-import matplotlib
-matplotlib.use('TkAgg')  # Set the backend to TkAgg
-
-# Suppress warnings
 warnings.filterwarnings('ignore')
 
 def main():
+    print("Starting News Recommendation System - Frequent Itemset Mining")
+    print("=" * 60)
+    
     # Create main window
     root = tk.Tk()
-    root.title("Advanced News Recommendation System - Frequent Itemset Mining")
+    root.title("FIM News Recommendation System")
     
-    # Set window properties
-    root.geometry("1400x900")
-    root.minsize(1200, 800)
-    
-    # Set window icon (you can add an icon file if desired)
-    try:
-        root.iconbitmap('news_icon.ico')  # Optional: add an icon file
-    except:
-        pass  # Continue without icon if file not found
+    # Set window size and position
+    root.geometry("1200x800")
+    root.minsize(1000, 700)
     
     # Create application
-    app = NewsRecommendationGUI(root)
+    app = FIMNewsRecommender(root)
     
-    # Center the window on screen
+    # Center the window
     root.update_idletasks()
     screen_width = root.winfo_screenwidth()
     screen_height = root.winfo_screenheight()
@@ -36,9 +29,6 @@ def main():
     y = (screen_height - window_height) // 2
     root.geometry(f"+{x}+{y}")
     
-    # Set style for better appearance
-    set_style()
-    
     # Start the application
     try:
         root.mainloop()
@@ -47,33 +37,5 @@ def main():
     except Exception as e:
         print(f"Application error: {e}")
 
-def set_style():
-    """Set ttk style for better appearance"""
-    try:
-        style = tk.ttk.Style()
-        
-        # Available themes (varies by system)
-        themes = style.theme_names()
-        
-        # Prefer modern themes if available
-        preferred_themes = ['vista', 'xpnative', 'clam', 'alt']
-        for theme in preferred_themes:
-            if theme in themes:
-                style.theme_use(theme)
-                break
-        
-        # Configure specific styles
-        style.configure('TButton', padding=6)
-        style.configure('TLabel', padding=2)
-        style.configure('TEntry', padding=3)
-        
-    except Exception as e:
-        print(f"Style configuration failed: {e}")
-        # Continue with default style
-
 if __name__ == "__main__":
-    print("Starting Advanced News Recommendation System...")
-    print("This may take a moment to load the dataset and initialize the application.")
-    print("Please wait...\n")
-    
     main()
